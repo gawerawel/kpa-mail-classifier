@@ -1,27 +1,22 @@
 import re
-from difflib import SequenceMatcher
 
 TRUSTED_DOMAIN = "kpa.com"
 
 def is_fake_kpa(email):
-    match = re.search(r'@(.+)$', email.lower())
+
+    match = re.search(
+        r'@(.+)$',
+        email.lower()
+    )
 
     if not match:
-        return False
+        return True
 
     domain = match.group(1)
 
+    # Official KPA emails
     if domain == TRUSTED_DOMAIN:
         return False
 
-    similarity = SequenceMatcher(None, domain, TRUSTED_DOMAIN).ratio()
-
-    suspicious_domains = [
-        "kpaa.com",
-        "kpay.com",
-        "kpa.co",
-        "kpa-security.com",
-        "k-pa.com"
-    ]
-
-    return similarity > 0.65 or domain in suspicious_domains
+    # Everything else is treated as external/suspicious
+    return True
