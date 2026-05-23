@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>KPA Mail</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="receiver-panel">
+
+<div class="mail-header">
+
+<div class="logo-box">
+
+KPA
+
+</div>
+
+<div>
+
+<h2>KPA Mail</h2>
+
+<p>Receiver Inbox</p>
+
+</div>
+
+</div>
+
+<div class="inbox-title">
+
+Inbox
+
+</div>
+
+<div class="receiver-content">
+
+<div id="emailList"
+class="email-list">
+
+</div>
+
+<div id="viewer"
+class="email-viewer">
+
+<img
+src="{{ url_for(
+'static',
+filename='images/envelope.png'
+) }}">
+
+<p>
+
+Select an email to view it
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="sender-panel">
+
+<h2>
+
+Sender
+
+</h2>
+
+<label>
+
+From
+
+</label>
+
+<input id="from">
+
+<label>
+
+To
+
+</label>
+
+<input id="to">
+
+<label>
+
+Subject
+
+</label>
+
+<input id="subject">
+
+<label>
+
+Message
+
+</label>
+
+<textarea id="body">
+
+</textarea>
+
+<button
+onclick="sendEmail()">
+
+Send Email
+
+</button>
+
+</div>
+
+</div>
+
+<script
+src="{{ url_for(
+'static',
+filename='script.js'
+) }}">
+
+</script>
+
+</body>
+
+</html>
