@@ -4,7 +4,29 @@ from model.spoof_detector import is_fake_kpa
 
 app = Flask(__name__)
 
-emails = []
+emails = [
+    {
+        "from": "hr@kpa.com",
+        "to": "employee@kpa.com",
+        "subject": "Team Meeting Reminder",
+        "body": "Hello Team,\n\nThis is a reminder that the weekly project meeting has been moved to tomorrow at 10:00 AM.\n\nRegards,\nHR Department",
+        "malicious": False
+    },
+    {
+        "from": "security@kpaa.com",
+        "to": "employee@kpa.com",
+        "subject": "URGENT Verify Account",
+        "body": "Your KPA account has been suspended.\n\nClick immediately and confirm your password to restore access.",
+        "malicious": True
+    },
+    {
+        "from": "admin@kpa.com",
+        "to": "employee@kpa.com",
+        "subject": "Office Access Update",
+        "body": "Staff access cards will be updated next week.\n\nPlease visit reception to confirm your details.",
+        "malicious": False
+    }
+]
 
 model = joblib.load("email_model.pkl")
 
